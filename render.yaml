@@ -4,7 +4,7 @@ services:
     name: air-backend
     runtime: node
     plan: free
-    buildCommand: npm ci && npx prisma generate --schema=prisma/schema.postgresql.prisma && npm run server:build
+    buildCommand: npm ci --include=dev && npx prisma generate --schema=prisma/schema.postgresql.prisma && npm run server:build
     startCommand: npm run server:start
     envVars:
       - key: NODE_ENV
@@ -19,11 +19,10 @@ services:
         sync: false
     healthCheckPath: /api/health
 
-  # 2. Frontend Static Site (React 19 + Vite - Render Free Tier)
+  # 2. Frontend Static Site (React 19 + Vite - Render Free Tier Static CDN)
   - type: web
     name: air-frontend
     runtime: static
-    plan: free
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     routes:
