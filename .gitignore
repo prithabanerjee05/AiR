@@ -1,0 +1,31 @@
+# Node dependencies
+node_modules/
+.npm/
+
+# Production build outputs
+dist/
+dist-ssr/
+server/dist/
+
+# SQLite databases & logs
+*.local
+data/air.db
+data/air.db-journal
+data/*.sqlite
+data/*.sqlite-journal
+*.log
+
+# Local environment secret files (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+server/.env
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# TypeScript cache
+tsconfig.tsbuildinfo

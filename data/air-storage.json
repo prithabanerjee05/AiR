@@ -1,0 +1,49 @@
+{
+  "users": [
+    {
+      "id": "demo-user-1",
+      "email": "pilot@air.spatial",
+      "displayName": "Spatial Explorer",
+      "createdAt": "2026-11-19T17:56:12.919Z",
+      "updatedAt": "2026-11-19T17:56:12.920Z"
+    }
+  ],
+  "preferences": [
+    {
+      "userId": "demo-user-1",
+      "themeId": "blue",
+      "soundEnabled": true,
+      "reducedMotion": false,
+      "cameraSensitivity": 1
+    }
+  ],
+  "calculations": [
+    {
+      "id": "calc-1795111016867-osmg",
+      "userId": "demo-user-1",
+      "expression": "762 + 54",
+      "result": "816",
+      "mode": "finger",
+      "timestamp": 1795111016867
+    },
+    {
+      "id": "calc-seed-1",
+      "userId": "demo-user-1",
+      "expression": "(25 × 4) + 12",
+      "result": "112",
+      "mode": "voice",
+      "timestamp": 1795107372920
+    },
+    {
+      "id": "calc-seed-2",
+      "userId": "demo-user-1",
+      "expression": "125 ÷ 5",
+      "result": "25",
+      "mode": "finger",
+      "timestamp": 1795103772920
+    }
+  ],
+  "artworks": [],
+  "quizAttempts": [],
+  "arcadeScores": []
+}

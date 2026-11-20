@@ -1,0 +1,458 @@
+import { TutorialCategory, PracticeExercise } from '@/types/tutorialTypes';
+
+export const TUTORIAL_CATEGORIES: TutorialCategory[] = [
+  {
+    id: 'getting-started',
+    title: 'Getting Started',
+    shortDescription: 'Master the fundamentals of touchless control, camera angles, workspace lighting, and module navigation.',
+    iconName: 'Compass',
+    badge: 'Foundation',
+    lessons: [
+      {
+        id: 'gs-1',
+        categoryId: 'getting-started',
+        title: 'What is AiR & Zero-Touch Spatial Computing?',
+        shortDescription: 'Understand how AiR transforms optical camera feed into fluid, touchless mathematical & creative interactions.',
+        estimatedMinutes: 2,
+        steps: [
+          {
+            id: 'gs-1-1',
+            title: 'Welcome to Spatial Interaction',
+            description: 'AiR turns any standard webcam into a high-precision spatial interaction sensor without requiring specialized gloves, depth sensors, or touchscreens.',
+            gestiTip: 'Hello! I am Gesti. I will guide you through positioning your hands and speaking clearly so AiR understands you seamlessly!',
+            demonstrationType: 'camera-setup',
+            visualData: {
+              focus: 'concept',
+              highlights: ['Zero hardware cost', '100% on-device private processing', 'Intuitive natural motion'],
+            },
+          },
+          {
+            id: 'gs-1-2',
+            title: 'Camera Positioning & Field of View',
+            description: 'Position your webcam or laptop screen approximately 45–70 cm (arm’s length) directly in front of you at chest or chin level.',
+            gestiTip: 'Make sure your camera can see both of your hands comfortably raised in front of your upper torso without cutting off fingertips!',
+            demonstrationType: 'camera-setup',
+            visualData: {
+              focus: 'positioning',
+              recommendedDistance: '45 – 70 cm',
+              verticalAngle: 'Level with upper chest/chin',
+            },
+          },
+          {
+            id: 'gs-1-3',
+            title: 'Lighting & Contrast Essentials',
+            description: 'Natural, diffused front lighting works best. Avoid strong backlighting (like sitting with your back to a bright window) which turns your hands into dark silhouettes.',
+            gestiTip: 'If your hands look too dark against a bright background, computer vision landmarks can struggle. Aim light toward your palms!',
+            demonstrationType: 'lighting-setup',
+            visualData: {
+              goodLighting: 'Even, frontal illumination on hands and face',
+              badLighting: 'Direct window backlighting or dim shadows',
+            },
+          },
+          {
+            id: 'gs-1-4',
+            title: 'Navigating Between AiR Modules',
+            description: 'Access the Calculator, Drawing Studio, Learning Academy, and History seamlessly using the persistent sidebar navigation or dashboard module cards.',
+            gestiTip: 'You can switch between modes at any time. Your settings and tutorial progress are automatically saved on your device!',
+            demonstrationType: 'camera-setup',
+            visualData: {
+              modules: ['Calculator (4 Modes)', 'Drawing Studio', 'Interactive Learning', 'Tutorial Centre'],
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'finger-count',
+    title: 'Finger Count Mode',
+    shortDescription: 'The core bi-manual protocol: Right hand enters numerical digits, Left hand executes mathematical operators.',
+    iconName: 'Hand',
+    badge: 'Core Protocol',
+    lessons: [
+      {
+        id: 'fc-1',
+        categoryId: 'finger-count',
+        title: 'Bi-Manual Hand Roles: Numbers vs Operators',
+        shortDescription: 'Learn why Right Hand is reserved for numbers and Left Hand controls mathematical operators.',
+        estimatedMinutes: 3,
+        steps: [
+          {
+            id: 'fc-1-1',
+            title: 'Strict Hand Separation Protocol',
+            description: 'AiR prevents conflicting inputs by dedicating each hand to a clear operational duty: RIGHT HAND = Numbers (0–9), LEFT HAND = Mathematical Operators (+, −, ÷, ×, =).',
+            gestiTip: 'Keeping roles strictly separate allows you to enter "5" on your right hand and "+" on your left hand without any ambiguity!',
+            demonstrationType: 'hand-roles',
+            visualData: {
+              rightHand: 'Numerical Digits (0 - 9)',
+              leftHand: 'Mathematical Operators (+, −, ÷, ×, =)',
+            },
+          },
+          {
+            id: 'fc-1-2',
+            title: 'Left Hand Operator Mapping (1 to 5 Fingers)',
+            description: 'Your left hand acts as your mathematical calculator keypad. Raise fingers cleanly to select an operation:',
+            gestiTip: 'Remember: 1 finger is Plus, 2 fingers is Minus, 3 is Divide, 4 is Multiply, and an open palm of 5 fingers triggers Equals (=)!',
+            demonstrationType: 'operator-mapping',
+            visualData: {
+              mapping: [
+                { fingers: 1, symbol: '+', name: 'Addition' },
+                { fingers: 2, symbol: '−', name: 'Subtraction' },
+                { fingers: 3, symbol: '÷', name: 'Division' },
+                { fingers: 4, symbol: '×', name: 'Multiplication' },
+                { fingers: 5, symbol: '=', name: 'Calculate / Equals' },
+              ],
+            },
+          },
+          {
+            id: 'fc-1-3',
+            title: 'Holding Gestures & Commit Thresholds',
+            description: 'To prevent accidental transient finger jitters from entering false symbols, hold your intended gesture steady for 0.8 seconds to confirm the input.',
+            gestiTip: 'Watch the subtle circular radial gauge fill up. When full, a soft chime confirms your gesture has entered the formula!',
+            demonstrationType: 'hold-commit',
+            visualData: {
+              holdDuration: '800 ms',
+              cooldownTime: '400 ms debounce',
+              feedback: 'Haptic / Audio confirmation chime',
+            },
+          },
+          {
+            id: 'fc-1-4',
+            title: 'Right-Hand Number Entry Architecture',
+            description: 'Right hand numerical input recognizes single and multi-digit values. During camera calibration, stable finger counts translate directly into numeric tokens.',
+            gestiTip: 'Lower your hand when you are done with a number so you don’t accidentally re-trigger the same digit!',
+            demonstrationType: 'hand-roles',
+            visualData: {
+              technique: 'Hold steady -> Await confirmation -> Lower hand or change shape',
+            },
+          },
+        ],
+      },
+      {
+        id: 'fc-2',
+        categoryId: 'finger-count',
+        title: 'Building & Evaluating Complete Expressions',
+        shortDescription: 'Step-by-step walkthrough of computing "12 + 8 = 20" purely with touchless hand gestures.',
+        estimatedMinutes: 3,
+        steps: [
+          {
+            id: 'fc-2-1',
+            title: 'Step 1: Enter First Number',
+            description: 'Raise your right hand to present the first number into the camera view. Wait for the recognition badge to highlight.',
+            gestiTip: 'Keep your fingers spread naturally so the optical camera can distinguish individual finger joints.',
+            demonstrationType: 'hand-roles',
+            visualData: { example: '12' },
+          },
+          {
+            id: 'fc-2-2',
+            title: 'Step 2: Enter Mathematical Operator',
+            description: 'Raise 1 finger on your LEFT hand to input the Addition (+) operator into the formula bar.',
+            gestiTip: 'Your right hand can remain relaxed while your left hand signals the operator.',
+            demonstrationType: 'operator-mapping',
+            visualData: { example: '12 +' },
+          },
+          {
+            id: 'fc-2-3',
+            title: 'Step 3: Enter Second Number & Solve',
+            description: 'Present the second number with your right hand. Once registered, open your LEFT hand with all 5 fingers raised to execute calculation (=).',
+            gestiTip: 'Open palm with 5 fingers evaluates the BODMAS formula instantaneously!',
+            demonstrationType: 'operator-mapping',
+            visualData: { example: '12 + 8 = 20' },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'voice-mode',
+    title: 'Voice Mode',
+    shortDescription: 'Speak full mathematical sentences naturally. Speech-to-formula parser translates words into live math.',
+    iconName: 'Mic',
+    badge: 'Hands-Free',
+    lessons: [
+      {
+        id: 'vm-1',
+        categoryId: 'voice-mode',
+        title: 'Speaking Mathematical Phrases & Operations',
+        shortDescription: 'Learn voice syntax, phrasing conventions, and how to verify translated formulas before calculation.',
+        estimatedMinutes: 3,
+        steps: [
+          {
+            id: 'vm-1-1',
+            title: 'Activating Speech Recognition',
+            description: 'Click or touchless-trigger the microphone action button. An animated waveform appears indicating active listening state.',
+            gestiTip: 'AiR listens locally for natural speech without transmitting audio recordings to external ad servers.',
+            demonstrationType: 'voice-waves',
+            visualData: { state: 'Listening actively' },
+          },
+          {
+            id: 'vm-1-2',
+            title: 'Natural Phrasing Syntax & Examples',
+            description: 'Speak in full phrases. The mathematical translator automatically converts operation words into proper BODMAS symbols.',
+            gestiTip: 'You can say "multiplied by", "times", "divided by", "over", "plus", or "minus" — AiR understands them all!',
+            demonstrationType: 'voice-phrases',
+            visualData: {
+              examples: [
+                { spoken: '"Twenty-five multiplied by four"', parsed: '25 × 4', result: '100' },
+                { spoken: '"One hundred divided by five"', parsed: '100 ÷ 5', result: '20' },
+                { spoken: '"Forty plus twelve"', parsed: '40 + 12', result: '52' },
+                { spoken: '"Fifteen percent of two hundred"', parsed: '15% × 200', result: '30' },
+              ],
+            },
+          },
+          {
+            id: 'vm-1-3',
+            title: 'Inspecting, Correcting & Confirming',
+            description: 'If background noise introduces a typo, you can click directly on the recognized formula preview or say "Clear" or "Undo" to re-speak.',
+            gestiTip: 'Always check the expression preview before triggering calculation to ensure total mathematical precision!',
+            demonstrationType: 'voice-phrases',
+            visualData: {
+              controls: ['Live expression editing', 'One-click clear', 'Instant re-record'],
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'combined-mode',
+    title: 'Combined Mode',
+    shortDescription: 'Multimodal synergy: Speak numbers freely with voice while executing operators with left-hand gestures.',
+    iconName: 'Layers',
+    badge: 'Multimodal',
+    lessons: [
+      {
+        id: 'cb-1',
+        categoryId: 'combined-mode',
+        title: 'Seamless Voice & Gesture Fusion',
+        shortDescription: 'Combine the speed of spoken large numbers with the tactile precision of hand-gesture operators.',
+        estimatedMinutes: 3,
+        steps: [
+          {
+            id: 'cb-1-1',
+            title: 'The Power of Multimodal Interaction',
+            description: 'Saying large multi-digit numbers like "Three hundred and eighty-four" is faster with voice, while triggering operators (+, ×, =) is instantaneous with hand gestures.',
+            gestiTip: 'Combined mode gives you the highest speed and lowest cognitive fatigue for complex multi-step math!',
+            demonstrationType: 'combined-flow',
+            visualData: {
+              voiceRole: 'Multi-digit & decimal numbers',
+              gestureRole: 'Instant operator triggers & evaluation',
+            },
+          },
+          {
+            id: 'cb-1-2',
+            title: 'Combined Calculation Workflow',
+            description: '1. Speak "384". 2. Raise 4 fingers on your left hand for (×). 3. Speak "12". 4. Raise 5 fingers on your left hand to calculate (=).',
+            gestiTip: 'Both input feeds stream synchronously into a single unified formula buffer!',
+            demonstrationType: 'combined-flow',
+            visualData: {
+              stepByStep: ['Spoken: 384', 'Gesture: × (4 fingers)', 'Spoken: 12', 'Gesture: = (5 fingers)', 'Result: 4,608'],
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'air-write',
+    title: 'AirWrite Mode',
+    shortDescription: 'Spatial mathematical ink. Write numbers, fractions and symbols in free air with your index fingertip.',
+    iconName: 'PenTool',
+    badge: 'Spatial Ink',
+    lessons: [
+      {
+        id: 'aw-1',
+        categoryId: 'air-write',
+        title: 'AirWrite Spatial Gestures & Inking Protocol',
+        shortDescription: 'Master the 3 spatial states: Extended index to write, lower hand to pause, clench fist to erase.',
+        estimatedMinutes: 4,
+        steps: [
+          {
+            id: 'aw-1-1',
+            title: 'Fingertip Spatial Stylus State',
+            description: 'Extend your index finger while curling other fingers inward. Your fingertip becomes a glowing digital stylus on the optical canvas.',
+            gestiTip: 'Keep your wrist flexible and draw smooth, deliberate strokes in free air directly facing your camera.',
+            demonstrationType: 'airwrite-canvas',
+            visualData: {
+              state: 'Drawing Mode (Index extended)',
+              color: '#00b4d8 (Icy Blue Trail)',
+            },
+          },
+          {
+            id: 'aw-1-2',
+            title: 'Pausing & Pen-Up Gesture',
+            description: 'To separate numbers or move to the next symbol without drawing a continuous connecting line, lower your hand slightly or tilt your palm flat.',
+            gestiTip: 'Lowering your hand acts like lifting a pen off paper, allowing you to position your next stroke cleanly!',
+            demonstrationType: 'airwrite-canvas',
+            visualData: {
+              state: 'Pen-Up / Spatial Hover',
+            },
+          },
+          {
+            id: 'aw-1-3',
+            title: 'Clench Fist to Erase & Stroke Undo',
+            description: 'Close your hand into a gentle fist to clear recent strokes, or click the on-screen Undo button to step backwards one stroke at a time.',
+            gestiTip: 'Made a mistake? Just form a fist for 1 second or tap Undo to erase the last stroke!',
+            demonstrationType: 'airwrite-symbols',
+            visualData: {
+              eraserGesture: 'Gentle Clenched Fist',
+              undoAction: 'Rollback last Bezier spline',
+            },
+          },
+          {
+            id: 'aw-1-4',
+            title: 'Neural OCR Preview & Expression Correction',
+            description: 'As you finish drawing, the neural character recognizer presents the interpreted equation for verification with confidence metrics.',
+            gestiTip: 'If the neural model reads your "7" as a "1", you can tap the formula preview to correct it instantly before pressing Calculate!',
+            demonstrationType: 'airwrite-symbols',
+            visualData: {
+              features: ['Optical Stroke Recognition', 'Editable Math Preview', 'History Log Archiving'],
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'gesture-drawing',
+    title: 'Gesture Drawing Studio',
+    shortDescription: 'Preview how spatial hand movements transform into digital vector art, smooth curves, and creative drawings.',
+    iconName: 'Paintbrush',
+    badge: 'Creative',
+    lessons: [
+      {
+        id: 'gd-1',
+        categoryId: 'gesture-drawing',
+        title: 'Drawing in Mid-Air: Foundations',
+        shortDescription: 'Learn spatial canvas positioning, continuous stroke drawing, color selection, and layer clearing.',
+        estimatedMinutes: 3,
+        steps: [
+          {
+            id: 'gd-1-1',
+            title: 'Spatial Canvas & Stroke Dynamics',
+            description: 'The Drawing Studio maps your hand movements into smooth vector paths with dynamic stroke weight based on hand distance.',
+            gestiTip: 'Moving closer to the camera produces thicker, bolder strokes, while moving back creates delicate fine lines!',
+            demonstrationType: 'drawing-canvas',
+            visualData: {
+              capabilities: ['Velocity-sensitive smoothing', 'Air-pill color palette', 'Pinch-to-erase'],
+            },
+          },
+          {
+            id: 'gd-1-2',
+            title: 'Pausing, Erasing & Vector Export',
+            description: 'Pause your drawing by lowering your hand, switch colors by hovering over spatial color pills, and export your art as SVG or PNG.',
+            gestiTip: 'Full gesture drawing will be unlocked in the upcoming Phase 5 Studio release!',
+            demonstrationType: 'drawing-canvas',
+            visualData: {
+              status: 'Future Module Preview',
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'interactive-learning',
+    title: 'Interactive Learning Academy',
+    shortDescription: 'Explore 3D spatial geometry, interactive physics manipulation, and hands-on tactile lessons beyond touch.',
+    iconName: 'GraduationCap',
+    badge: 'Education',
+    lessons: [
+      {
+        id: 'il-1',
+        categoryId: 'interactive-learning',
+        title: 'Spatial Exploration of 3D Concepts',
+        shortDescription: 'Understand how two-handed spatial gestures rotate, scale, and deconstruct 3D educational models.',
+        estimatedMinutes: 3,
+        steps: [
+          {
+            id: 'il-1-1',
+            title: 'Two-Handed 3D Mesh Manipulation',
+            description: 'Use both hands together like holding an invisible physical object: pull apart to zoom and scale, rotate wrists to spin 3D structures in real time.',
+            gestiTip: 'Imagine holding a 3D molecule or geometric polyhedron directly in your hands!',
+            demonstrationType: 'learning-spatial',
+            visualData: {
+              gestures: ['Pinch & drag to rotate', 'Dual-hand pull to scale', 'Open palm to slice cross-section'],
+            },
+          },
+          {
+            id: 'il-1-2',
+            title: 'Step-by-Step Educational Quizzes',
+            description: 'Answer conceptual questions and solve geometric puzzles using touchless point-and-hold gestures.',
+            gestiTip: 'Interactive learning brings complex spatial mathematics and science to life naturally!',
+            demonstrationType: 'learning-spatial',
+            visualData: {
+              status: 'Future Module Preview',
+            },
+          },
+        ],
+      },
+    ],
+  },
+];
+
+export const PRACTICE_EXERCISES: PracticeExercise[] = [
+  {
+    id: 'pe-1',
+    mode: 'finger',
+    difficulty: 'beginner',
+    prompt: 'Calculate 7 + 5 using Bi-Manual Finger Count',
+    targetExpression: '7 + 5',
+    expectedResult: '12',
+    hint: 'Right hand shows 7, Left hand shows 1 finger (+), Right hand shows 5, Left hand opens with 5 fingers (=).',
+  },
+  {
+    id: 'pe-2',
+    mode: 'finger',
+    difficulty: 'intermediate',
+    prompt: 'Calculate 24 ÷ 6 using Operator Gestures',
+    targetExpression: '24 ÷ 6',
+    expectedResult: '4',
+    hint: 'Left hand with 3 fingers raised triggers the Division (÷) operator.',
+  },
+  {
+    id: 'pe-3',
+    mode: 'voice',
+    difficulty: 'beginner',
+    prompt: 'Speak: "Forty-eight divided by six"',
+    targetExpression: '48 ÷ 6',
+    expectedResult: '8',
+    hint: 'Press the microphone button and enunciate clearly at normal speaking volume.',
+  },
+  {
+    id: 'pe-4',
+    mode: 'voice',
+    difficulty: 'intermediate',
+    prompt: 'Speak: "One hundred and twenty-five multiplied by four"',
+    targetExpression: '125 × 4',
+    expectedResult: '500',
+    hint: 'Use the phrase "multiplied by" or "times" for multiplication.',
+  },
+  {
+    id: 'pe-5',
+    mode: 'combined',
+    difficulty: 'intermediate',
+    prompt: 'Combined: Speak "64", gesture Division (÷), speak "8", gesture Equals (=)',
+    targetExpression: '64 ÷ 8',
+    expectedResult: '8',
+    hint: 'Voice enters digits rapidly; left hand triggers operators without voice commands.',
+  },
+  {
+    id: 'pe-6',
+    mode: 'airwrite',
+    difficulty: 'beginner',
+    prompt: 'Draw "3 + 9" on the AirWrite canvas with your index finger',
+    targetExpression: '3 + 9',
+    expectedResult: '12',
+    hint: 'Keep index extended; pause between numbers by lowering your hand briefly.',
+  },
+  {
+    id: 'pe-7',
+    mode: 'finger',
+    difficulty: 'advanced',
+    prompt: 'Calculate 15 × 8 − 20 adhering to BODMAS precedence',
+    targetExpression: '15 × 8 − 20',
+    expectedResult: '100',
+    hint: 'Left hand triggers: 4 fingers (×), then 2 fingers (−), then 5 fingers (=).',
+  },
+];
