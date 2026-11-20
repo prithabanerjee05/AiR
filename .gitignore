@@ -7,12 +7,14 @@ dist/
 dist-ssr/
 server/dist/
 
-# SQLite databases & logs
+# SQLite databases & logs & database migration seeds
 *.local
 data/air.db
 data/air.db-journal
 data/*.sqlite
 data/*.sqlite-journal
+data/neon_seed.sql
+data/*.sql
 *.log
 
 # Local environment secret files (NEVER commit secrets)

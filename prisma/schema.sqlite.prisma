@@ -1,0 +1,162 @@
+// Prisma Schema for AiR (AI in Reality) Platform
+// Database Provider: SQLite for zero-config, reliable local persistence
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String             @id @default(uuid())
+  name         String
+  email        String             @unique
+  passwordHash String?
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  preferences  UserPreferences?
+  calculations CalculatorHistory[]
+  quizAttempts QuizAttempt[]
+  progress     LearningProgress[]
+  arcadeScores ArcadeScore[]
+  artworks     Artwork[]
+  achievements UserAchievement[]
+
+  @@map("users")
+}
+
+model UserPreferences {
+  id                 String   @id @default(uuid())
+  userId             String   @unique
+  theme              String   @default("blue")
+  gestureSensitivity Float    @default(1.0)
+  soundEnabled       Boolean  @default(true)
+  reducedMotion      Boolean  @default(false)
+  updatedAt          DateTime @updatedAt
+
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+model CalculatorHistory {
+  id              String   @id @default(uuid())
+  userId          String?
+  expression      String
+  result          String
+  interactionMode String   // 'finger' | 'voice' | 'airwrite' | 'combined'
+  createdAt       DateTime @default(now())
+
+  user            User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@map("calculator_history")
+}
+
+model Quiz {
+  id         String        @id @default(uuid())
+  title      String
+  category   String        // 'academic' | 'cat' | 'ssc' | 'banking' | 'upsc'
+  difficulty String        // 'beginner' | 'intermediate' | 'advanced'
+  questions  String        // Serialized JSON of quiz questions
+  createdAt  DateTime      @default(now())
+
+  attempts   QuizAttempt[]
+
+  @@map("quizzes")
+}
+
+model QuizAttempt {
+  id             String   @id @default(uuid())
+  userId         String?
+  quizId         String?
+  quizTitle      String
+  subjectTitle   String
+  category       String
+  score          Int
+  totalQuestions Int
+  percentage     Float
+  timeSpent      Int      // in seconds
+  weakTopics     String   // Serialized JSON array of topic strings
+  completedAt    DateTime @default(now())
+
+  user           User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  quiz           Quiz?    @relation(fields: [quizId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([quizId])
+  @@map("quiz_attempts")
+}
+
+model LearningProgress {
+  id               String   @id @default(uuid())
+  userId           String
+  category         String
+  topic            String
+  completionStatus String   // 'started' | 'in-progress' | 'completed'
+  score            Float?
+  updatedAt        DateTime @updatedAt
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, category, topic])
+  @@map("learning_progress")
+}
+
+model ArcadeScore {
+  id          String   @id @default(uuid())
+  userId      String?
+  gameId      String
+  score       Int
+  accuracy    Float
+  starsEarned Int      @default(1)
+  completedAt DateTime @default(now())
+
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([gameId])
+  @@map("arcade_scores")
+}
+
+model Achievement {
+  id          String            @id @default(uuid())
+  name        String
+  description String
+  criteria    String            // Badge slug / requirements definition
+
+  users       UserAchievement[]
+
+  @@map("achievements")
+}
+
+model UserAchievement {
+  id            String      @id @default(uuid())
+  userId        String
+  achievementId String
+  earnedAt      DateTime    @default(now())
+
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementId])
+  @@map("user_achievements")
+}
+
+model Artwork {
+  id          String   @id @default(uuid())
+  userId      String?
+  title       String
+  artworkData String   // Raw SVG data or vector strokes JSON
+  thumbnail   String?
+  createdAt   DateTime @default(now())
+
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@map("artworks")
+}

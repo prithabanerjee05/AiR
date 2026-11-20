@@ -1,10 +1,10 @@
 services:
-  # 1. Backend Web Service (Node.js + Express + Prisma with Persistent Disk for SQLite)
+  # 1. Backend Web Service (Node.js + Express + Prisma - Render Free Tier + Neon Postgres)
   - type: web
     name: air-backend
     runtime: node
-    plan: starter
-    buildCommand: npm ci && npx prisma generate && npm run server:build
+    plan: free
+    buildCommand: npm ci && npx prisma generate --schema=prisma/schema.postgresql.prisma && npm run server:build
     startCommand: npm run server:start
     envVars:
       - key: NODE_ENV
@@ -14,19 +14,16 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: DATABASE_URL
-        value: "file:/var/data/air.db"
+        sync: false # Set in Render Dashboard: your Neon pooled connection string (postgresql://...sslmode=require&pgbouncer=true)
       - key: CORS_ORIGIN
         sync: false
-    disk:
-      name: air-data
-      mountPath: /var/data
-      sizeGB: 1
     healthCheckPath: /api/health
 
-  # 2. Frontend Static Site (React 19 + Vite)
+  # 2. Frontend Static Site (React 19 + Vite - Render Free Tier)
   - type: web
     name: air-frontend
     runtime: static
+    plan: free
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     routes:

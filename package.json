@@ -12,6 +12,8 @@
     "server:build": "tsc --project server/tsconfig.json",
     "server:start": "node server/dist/server.js",
     "prisma:generate": "prisma generate",
+    "prisma:generate:pg": "prisma generate --schema=prisma/schema.postgresql.prisma",
+    "prisma:push:pg": "prisma db push --schema=prisma/schema.postgresql.prisma",
     "prisma:migrate": "prisma migrate deploy",
     "prisma:seed": "tsx prisma/seed.ts"
   },
