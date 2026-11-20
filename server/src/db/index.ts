@@ -847,6 +847,35 @@ class DatabaseService {
     };
   }
 
+  /**
+   * Identifies the active database provider configured for the Prisma client.
+   * Derives provider type safely without exposing credentials or sensitive internals.
+   */
+  public getEngine(): string {
+    // 1. Check Prisma Client internal config if available
+    const engineConfig = (prisma as any)._engineConfig;
+    if (engineConfig?.activeProvider && typeof engineConfig.activeProvider === 'string') {
+      return `${engineConfig.activeProvider} (prisma)`;
+    }
+
+    // 2. Fall back to activeProvider property
+    const activeProvider = (prisma as any)._activeProvider;
+    if (activeProvider && typeof activeProvider === 'string') {
+      return `${activeProvider} (prisma)`;
+    }
+
+    // 3. Fall back to environment variable protocol inspection
+    const dbUrl = process.env.DATABASE_URL || '';
+    if (dbUrl.startsWith('postgres://') || dbUrl.startsWith('postgresql://')) {
+      return 'postgresql (prisma)';
+    }
+    if (dbUrl.startsWith('file:') || dbUrl.endsWith('.db') || dbUrl.endsWith('.sqlite')) {
+      return 'sqlite (prisma)';
+    }
+
+    return 'unknown (prisma)';
+  }
+
   public async ping(): Promise<boolean> {
     try {
       await prisma.$queryRaw`SELECT 1`;
