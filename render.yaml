@@ -24,8 +24,9 @@ services:
     healthCheckPath: /api/health
 
   # 2. Frontend Static Site (React 19 + Vite)
-  - type: static
+  - type: web
     name: air-frontend
+    runtime: static
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     routes:
